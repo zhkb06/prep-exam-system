@@ -1,0 +1,86 @@
+server:
+  port: ${SERVER_PORT:8088}
+  # 绑定地址：Docker 内保持 0.0.0.0；裸机 Nginx 反代可设为 127.0.0.1 仅监听本机
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  # 经过 Nginx 反代时让框架识别 X-Forwarded-* 请求头
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: prep_exam_system_backend
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: ${ORACLE_URL:jdbc:oracle:thin:@//localhost:1521/orcl}
+    username: ${ORACLE_USER:prep_exam}
+    password: ${ORACLE_PASSWORD:123456}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 0
+  sql:
+    init:
+      mode: never
+  jackson:
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 604800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+  is-print: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# 业务配置
+app:
+  cors:
+    # 生产同源部署无需额外放行；本地前后端分离时按需配置
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+  # 会话存储：redis（多实例共享登录态）/ memory（单机内存，默认回退）
+  # 双实例部署必须保持 redis；单实例或本地可设 memory
+  session:
+    store: ${APP_SESSION_STORE:redis}
+  # 数据库方言：oracle（生产，Oracle 11g）/ h2（本地开发联调）
+  db-type: oracle
+  cache:
+    # 缓存实现：redis（生产，Redis）/ local（本地无 Redis 时使用内存实现）
+    type: redis
+    key-prefix: "prep:"
+  seed:
+    # 启动时若题库为空自动写入内置题库
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.example.prep_exam_system_backend: INFO

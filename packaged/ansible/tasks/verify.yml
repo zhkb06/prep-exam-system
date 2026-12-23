@@ -1,0 +1,89 @@
+---
+# 验收层：应用健康、接口、静态资源与版本哈希核对（只读，可单独执行：ansible-playbook --tags verify）
+
+- name: 等待实例 1（8088）健康检查通过
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ backend_port_1 }}/actuator/health"
+    return_content: true
+  register: health1
+  until: (health1.status | default(0)) == 200 and (((health1.json | default({})).status | default('')) == 'UP')
+  retries: 20
+  delay: 3
+  changed_when: false
+
+- name: 等待实例 2（8089）健康检查通过
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ backend_port_2 }}/actuator/health"
+    return_content: true
+  register: health2
+  until: (health2.status | default(0)) == 200 and (((health2.json | default({})).status | default('')) == 'UP')
+  retries: 20
+  delay: 3
+  changed_when: false
+
+- name: 检查 Nginx 入口首页
+  ansible.builtin.uri:
+    url: "http://127.0.0.1/"
+    status_code: 200
+  register: homepage
+  changed_when: false
+
+- name: 检查备考资料静态索引（materials/index.json）
+  ansible.builtin.uri:
+    url: "http://127.0.0.1/materials/index.json"
+    return_content: true
+    status_code: 200
+  register: materials_idx
+  changed_when: false
+
+- name: 校验备考资料索引包含考试说明条目
+  ansible.builtin.assert:
+    that:
+      - "'syllabus' in materials_idx.content"
+      - "'pdfs/' in materials_idx.content"
+    fail_msg: "materials/index.json 返回异常，请检查 /var/www/prep-exam/materials 是否随 dist 完整上传"
+
+- name: 检查报考大类接口（应返回 10 个大类）
+  ansible.builtin.uri:
+    url: "http://127.0.0.1/api/meta/categories"
+    return_content: true
+    status_code: 200
+  register: categories
+  changed_when: false
+
+- name: 校验报考大类接口数据
+  ansible.builtin.assert:
+    that:
+      - categories.json.code | default(0) == 200
+      - categories.json.data | default([]) | length == 10
+      - "'经济学类' in (categories.json.data | map(attribute='category') | list)"
+      - "'艺术类' in (categories.json.data | map(attribute='category') | list)"
+    fail_msg: >-
+      报考大类接口异常：期望 code=200 且返回 10 个报考大类（经济学类…艺术类）。
+      若返回空数组，请检查 exam_major 表是否有 42 行数据、后端日志是否有启动异常。
+
+- name: 校验运行目录 jar 与发布包 jar 的 SHA256 一致
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    checksum_algorithm: sha256
+  loop:
+    - "{{ app_dir }}/{{ jar_name }}"
+    - "{{ release_root }}/backend/{{ jar_name }}"
+  register: jar_stats
+
+- name: 中断条件：两处 jar 哈希不一致
+  ansible.builtin.assert:
+    that:
+      - jar_stats.results[0].stat.checksum == jar_stats.results[1].stat.checksum
+    fail_msg: "运行目录 jar 与发布包 jar 的 SHA256 不一致，请重新分发 jar"
+
+- name: 输出验收结果摘要
+  ansible.builtin.debug:
+    msg:
+      - "实例1 8088：{{ health1.json.status | default('UP') }}"
+      - "实例2 8089：{{ health2.json.status | default('UP') }}"
+      - "首页 HTTP：{{ homepage.status }}"
+      - "备考资料索引 HTTP：{{ materials_idx.status }}"
+      - "报考大类数量：{{ categories.json.data | length }}"
+      - "jar SHA256：{{ jar_stats.results[0].stat.checksum }}"
+      - "Ansible 部署与验收完成"

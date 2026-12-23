@@ -1,0 +1,35 @@
+# 河北专升本智能备考系统 · Ansible 默认变量
+# 说明：
+#   - oracle_password / redis_password / oracle_system_password 统一为教学/演示口令 123456，
+#     仅在「环境变量文件不存在（新环境）」时用于生成 /etc/prep-exam/*.env；
+#     已在运行的服务器上 /etc/prep-exam/*.env 已存在，playbook 会保留原文件不覆盖。
+#   - 正式对外上线前请改为强密码，或改用 ansible-vault / -e @secrets.yml 传入。
+
+# 发布包目录（VM 上由 scp 上传到此处）
+release_root: /opt/prep-exam-system/packaged
+
+# 运行目录
+app_dir: /opt/prep-exam
+web_dir: /var/www/prep-exam
+env_dir: /etc/prep-exam
+jar_name: prep_exam_system_backend-1.0.0.jar
+app_user: prepexam
+app_group: prepexam
+
+# 端口
+backend_port_1: 8088
+backend_port_2: 8089
+
+# 数据库 / 缓存（新环境才使用）
+oracle_url: "jdbc:oracle:thin:@//127.0.0.1:1521/XE"
+oracle_user: prep_exam
+oracle_password: "123456"
+redis_host: 127.0.0.1
+redis_port: 6379
+redis_password: "123456"
+redis_database: 0
+cors_origins: "http://192.168.129.101"
+
+# 备份（oracle-backup.sh 读取 /etc/prep-exam/backup.env 中的 ORACLE_SYSTEM_PASSWORD）
+oracle_system_password: "123456"
+backup_keep_days: 7

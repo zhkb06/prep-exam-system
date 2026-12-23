@@ -1,0 +1,10 @@
+# 应用巡检日志与 Nginx 日志轮转
+/opt/prep-exam/logs/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0644 root root
+}

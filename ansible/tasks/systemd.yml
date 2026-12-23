@@ -1,0 +1,33 @@
+---
+# systemd 层：双实例服务单元（8088 / 8089），jar 为 /opt/prep-exam/prep_exam_system_backend-1.0.0.jar
+
+- name: 安装实例 1 systemd 服务单元（8088）
+  ansible.builtin.copy:
+    src: "{{ release_root }}/deploy/systemd/prep-exam-backend.service"
+    dest: /etc/systemd/system/prep-exam-backend.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - systemd daemon-reload
+    - restart prep-exam backend services
+
+- name: 安装实例 2 systemd 服务单元（8089）
+  ansible.builtin.copy:
+    src: "{{ release_root }}/deploy/systemd/prep-exam-backend-2.service"
+    dest: /etc/systemd/system/prep-exam-backend-2.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - systemd daemon-reload
+    - restart prep-exam backend services
+
+- name: 确保双实例服务开机自启并处于运行状态
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - prep-exam-backend
+    - prep-exam-backend-2

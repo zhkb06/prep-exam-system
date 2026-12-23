@@ -1,0 +1,68 @@
+---
+# 运维层：备份脚本、巡检脚本、日志轮转、cron 定时任务
+
+- name: 安装 Oracle 备份脚本
+  ansible.builtin.copy:
+    src: "{{ release_root }}/deploy/backup/oracle-backup.sh"
+    dest: "{{ app_dir }}/backup/oracle-backup.sh"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: 安装系统巡检脚本
+  ansible.builtin.copy:
+    src: "{{ release_root }}/deploy/monitor/health-check.sh"
+    dest: "{{ app_dir }}/monitor/health-check.sh"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: 安装应用日志轮转配置
+  ansible.builtin.copy:
+    src: "{{ release_root }}/deploy/monitor/prep-exam-logrotate"
+    dest: /etc/logrotate.d/prep-exam
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: 新环境凭据检查（仅当 backup.env 不存在时）
+  ansible.builtin.assert:
+    that:
+      - oracle_system_password | default('CHANGE_ME') != 'CHANGE_ME'
+    fail_msg: >-
+      当前是新环境（/etc/prep-exam/backup.env 不存在）：
+      请先在 group_vars/all.yml 填写 oracle_system_password（Oracle system 密码，expdp 需要）后再执行。
+  when: not (backup_env_exists | bool)
+
+- name: 生成备份凭据文件（仅当不存在时，权限 600 root:root）
+  ansible.builtin.template:
+    src: "{{ playbook_dir }}/templates/backup.env.j2"
+    dest: "{{ env_dir }}/backup.env"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  when: not (backup_env_exists | bool)
+
+- name: 配置每日 02:00 Oracle 逻辑备份 cron
+  ansible.builtin.cron:
+    name: "prep-exam oracle backup daily"
+    minute: "0"
+    hour: "2"
+    user: root
+    job: "/opt/prep-exam/backup/oracle-backup.sh >> /opt/prep-exam/backup/logs/cron.log 2>&1"
+    state: present
+
+- name: 配置每 5 分钟系统巡检 cron
+  ansible.builtin.cron:
+    name: "prep-exam health check every 5min"
+    minute: "*/5"
+    user: root
+    job: "/opt/prep-exam/monitor/health-check.sh"
+    state: present
+
+- name: 确保 cron 服务开机自启并运行
+  ansible.builtin.systemd:
+    name: cron
+    state: started
+    enabled: true

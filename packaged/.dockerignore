@@ -1,0 +1,16 @@
+# 镜像构建上下文为 packaged/：排除与运行时无关的内容，减小上下文体积
+docs
+ansible
+*.zip
+SHA256SUMS.txt
+README.md
+README-项目说明.md
+deploy/course
+deploy/backup
+deploy/monitor
+deploy/systemd
+deploy/nginx/prep-exam.baremetal.conf
+deploy/nginx/prep-exam.cluster.conf
+deploy/deploy-baremetal.sh
+deploy/deploy-docker.sh
+deploy/README.md

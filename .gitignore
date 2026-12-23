@@ -1,0 +1,46 @@
+# Dependencies & build output
+node_modules/
+target/
+dist/
+dist-ssr/
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backend local dev H2 database files
+backend/prep_exam_system_backend/data/
+backend/prep_exam_system_backend/data*/
+
+# Playwright / local test artifacts
+.playwright-cli/
+
+# Deployment secrets & local artifacts
+.env
+.env.*
+!.env.example
+deploy/backend.env
+frontend/.vite/
+
+# Local release bundles (large binaries)
+release/
+
+# Historical SQL / old release bundles
+archive/
+
+# GitHub 提交：保留打包后的前端产物（发布包需要 dist + materials）
+!packaged/frontend/dist/
+!packaged/frontend/dist/**

@@ -1,0 +1,120 @@
+{
+  "id": 2,
+  "name": "英语",
+  "code": "EN",
+  "description": "2026 河北专升本公共文化考试科目，满分 100 分，考试时长 60 分钟；题型包括语音、单项选择、情景对话、阅读理解、完形填空和写作。",
+  "color": "#4f46e5",
+  "chapters": [
+    {
+      "id": 201,
+      "name": "语音知识",
+      "description": "字母及字母组合的读音辨析，对应英语考试第一部分语音题。",
+      "knowledgePoints": [
+        {"id": 2101, "name": "字母与字母组合读音", "description": "常见元音字母及字母组合（a/e/i/o/u、ea、th、ch、ed 等）在不同单词中的发音辨析。"}
+      ],
+      "questions": [
+        {"id": 20001, "kpId": 2101, "type": 1, "difficulty": 1, "stem": "下列单词中，字母 a 的读音与其他三个不同的是（ ）。", "options": ["A. name", "B. cake", "C. cat", "D. face"], "answer": "C", "analysis": "name、cake、face 中的 a 均发双元音 /eɪ/；cat 中的 a 发短元音 /æ/。", "tags": ["语音", "元音字母a"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20002, "kpId": 2101, "type": 1, "difficulty": 2, "stem": "下列单词中，字母组合 ch 的读音与其他三个不同的是（ ）。", "options": ["A. child", "B. chair", "C. school", "D. much"], "answer": "C", "analysis": "child、chair、much 中的 ch 发 /tʃ/；school 中的 ch 发 /k/。", "tags": ["语音", "字母组合ch"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20003, "kpId": 2101, "type": 1, "difficulty": 2, "stem": "下列单词中，字母组合 th 的读音与其他三个不同的是（ ）。", "options": ["A. think", "B. three", "C. thank", "D. these"], "answer": "D", "analysis": "think、three、thank 中的 th 发清辅音 /θ/；these 中的 th 发浊辅音 /ð/。", "tags": ["语音", "字母组合th"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20004, "kpId": 2101, "type": 1, "difficulty": 2, "stem": "下列单词中，词尾 -ed 的读音与其他三个不同的是（ ）。", "options": ["A. worked", "B. played", "C. cleaned", "D. opened"], "answer": "A", "analysis": "worked 的词尾 -ed 在清辅音 /k/ 后发 /t/；played、cleaned、opened 的词尾 -ed 在浊辅音或元音后发 /d/。", "tags": ["语音", "过去式ed读音"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20005, "kpId": 2101, "type": 1, "difficulty": 1, "stem": "下列单词中，字母 o 的读音与其他三个不同的是（ ）。", "options": ["A. go", "B. home", "C. box", "D. note"], "answer": "C", "analysis": "go、home、note 中的 o 发双元音 /əʊ/；box 中的 o 发短元音 /ɒ/。", "tags": ["语音", "元音字母o"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20006, "kpId": 2101, "type": 1, "difficulty": 2, "stem": "下列单词中，字母组合 ea 的读音与其他三个不同的是（ ）。", "options": ["A. tea", "B. read", "C. bread", "D. mean"], "answer": "C", "analysis": "tea、read（动词原形）、mean 中的 ea 发长元音 /iː/；bread 中的 ea 发短元音 /e/。", "tags": ["语音", "字母组合ea"], "source": "2026 河北专升本《英语》考试说明题型"}
+      ]
+    },
+    {
+      "id": 202,
+      "name": "语法与词汇",
+      "description": "时态与语态、非谓语动词、三大从句与高频词汇短语辨析，对应单选 10 题。",
+      "knowledgePoints": [
+        {"id": 2201, "name": "时态与语态、主谓一致", "description": "一般时、进行时、完成时、被动语态及主谓一致的基本用法。"},
+        {"id": 2202, "name": "非谓语动词与从句", "description": "分词、动名词、不定式作状语/定语，定语从句、名词性从句、状语从句与强调句。"},
+        {"id": 2203, "name": "高频词汇与短语辨析", "description": "常见动词短语、形容词搭配与词义辨析。"}
+      ],
+      "questions": [
+        {"id": 20007, "kpId": 2201, "type": 1, "difficulty": 2, "stem": "By the time we arrived at the station, the train ______.", "options": ["A. has left", "B. had left", "C. was leaving", "D. leaves"], "answer": "B", "analysis": "by the time 引导的时间状语从句用一般过去时 arrived，主句动作发生在“过去的过去”，应用过去完成时 had left。", "tags": ["时态", "过去完成时"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20008, "kpId": 2201, "type": 1, "difficulty": 1, "stem": "The new library ______ next year.", "options": ["A. will be built", "B. will build", "C. builds", "D. is building"], "answer": "A", "analysis": "library 与 build 之间是被动关系，时间状语 next year 表示将来，故用一般将来时的被动语态 will be built。", "tags": ["时态", "被动语态"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20009, "kpId": 2201, "type": 1, "difficulty": 1, "stem": "— Where is Tom? — He ______ to the school library.", "options": ["A. has gone", "B. has been", "C. goes", "D. went"], "answer": "A", "analysis": "has gone to 表示“去了某地（现在还没回来）”，has been to 表示“去过某地（已经回来）”。由 Where is Tom? 可知 Tom 还没回来，用 has gone。", "tags": ["时态", "现在完成时"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20010, "kpId": 2201, "type": 1, "difficulty": 1, "stem": "If it ______ tomorrow, we will stay at home.", "options": ["A. will rain", "B. rains", "C. rained", "D. is going to rain"], "answer": "B", "analysis": "if 引导的条件状语从句遵循“主将从现”原则：主句用一般将来时，从句用一般现在时表将来，主语 it 为第三人称单数，故用 rains。", "tags": ["条件状语从句", "主将从现"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20011, "kpId": 2201, "type": 1, "difficulty": 2, "stem": "The teacher told us that light ______ faster than sound.", "options": ["A. travels", "B. traveled", "C. will travel", "D. has traveled"], "answer": "A", "analysis": "从句陈述的是客观真理，即使主句谓语是过去时，从句仍用一般现在时，故用 travels。", "tags": ["宾语从句", "客观真理"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20012, "kpId": 2202, "type": 1, "difficulty": 2, "stem": "______ from space, the earth looks like a blue ball.", "options": ["A. Seeing", "B. Seen", "C. To see", "D. Having seen"], "answer": "B", "analysis": "句子主语 the earth 与 see 之间是被动关系，用过去分词 Seen 作状语，表示“从太空看”。", "tags": ["非谓语动词", "过去分词"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20013, "kpId": 2202, "type": 1, "difficulty": 1, "stem": "The book ______ cover is red belongs to Mary.", "options": ["A. which", "B. that", "C. whose", "D. who"], "answer": "C", "analysis": "从句中 cover 与 book 是所属关系（书的封面），先行词是物，关系词在从句中作定语，用 whose。", "tags": ["定语从句", "whose"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20014, "kpId": 2202, "type": 1, "difficulty": 2, "stem": "This is the very place ______ we visited last year.", "options": ["A. which", "B. that", "C. where", "D. what"], "answer": "B", "analysis": "先行词 place 被 the very 修饰，关系词只能用 that；关系词在从句中作 visited 的宾语，故不能用关系副词 where 或 what。", "tags": ["定语从句", "that"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20015, "kpId": 2202, "type": 1, "difficulty": 2, "stem": "______ he said at the meeting made all of us angry.", "options": ["A. That", "B. What", "C. Which", "D. As"], "answer": "B", "analysis": "空格处引导主语从句并在从句中作 said 的宾语，表示“他所说的话”，用 what；that 引导主语从句时不作成分，which 和 as 不能引导主语从句。", "tags": ["主语从句", "what"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20016, "kpId": 2202, "type": 1, "difficulty": 3, "stem": "It was not until midnight ______ he came back.", "options": ["A. when", "B. that", "C. since", "D. before"], "answer": "B", "analysis": "这是强调句型 It was not until ... that ...，强调时间状语 not until midnight，被强调部分指时间也不能用 when，故填 that。", "tags": ["强调句"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20017, "kpId": 2203, "type": 1, "difficulty": 1, "stem": "The price of the bike is too ______ for me. I can’t afford it.", "options": ["A. expensive", "B. high", "C. cheap", "D. low"], "answer": "B", "analysis": "price（价格）用 high/low 修饰，不用 expensive/cheap（它们修饰商品本身）；too high 表示“太高”，符合“买不起”的语境。", "tags": ["词汇辨析", "price"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20018, "kpId": 2203, "type": 1, "difficulty": 1, "stem": "We should ______ full use of every chance to practise speaking English.", "options": ["A. make", "B. take", "C. have", "D. do"], "answer": "A", "analysis": "固定搭配 make full use of 表示“充分利用……”，故选 make。", "tags": ["固定搭配", "make use of"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20019, "kpId": 2203, "type": 1, "difficulty": 2, "stem": "He ______ to the teacher for being late for class.", "options": ["A. apologized", "B. explained", "C. complained", "D. forgave"], "answer": "A", "analysis": "apologize to sb. for (doing) sth. 意为“因某事向某人道歉”；explain 不能用于 explain sb. for；complain to sb. about sth. 表示“向某人抱怨某事”；forgive 意为“原谅”，与语境不符。", "tags": ["动词辨析", "apologize"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20020, "kpId": 2203, "type": 1, "difficulty": 2, "stem": "Although the task was difficult, they didn’t ______ hope.", "options": ["A. give up", "B. give in", "C. give off", "D. give away"], "answer": "A", "analysis": "give up 意为“放弃”，give up hope 即“放弃希望”；give in 屈服，give off 发出（光、热等），give away 赠送、泄露。", "tags": ["动词短语", "give up"], "source": "2026 河北专升本《英语》考试说明题型"}
+      ]
+    },
+    {
+      "id": 203,
+      "name": "情景对话",
+      "description": "日常交际语境中的应答与表达，对应情景对话题型。",
+      "knowledgePoints": [
+        {"id": 2301, "name": "日常交际用语", "description": "感谢、道歉、请求、邀请、看病、问路、打电话等常见情景的得体应答。"}
+      ],
+      "questions": [
+        {"id": 20021, "kpId": 2301, "type": 1, "difficulty": 1, "stem": "— Thank you for helping me with my English. — ______", "options": ["A. That’s right", "B. It’s my pleasure", "C. With pleasure", "D. No, thanks"], "answer": "B", "analysis": "对感谢的常见应答是 It’s my pleasure / That’s all right / You’re welcome。That’s right 意为“没错”；With pleasure 用于答应对方请求；No, thanks 用于婉拒。", "tags": ["情景对话", "感谢"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20022, "kpId": 2301, "type": 1, "difficulty": 2, "stem": "— I’m afraid I can’t finish the work on time. — ______", "options": ["A. It doesn’t matter", "B. Never mind", "C. Don’t mention it", "D. Take it easy"], "answer": "D", "analysis": "对方表达担心、紧张时，用 Take it easy（别紧张、放轻松）安慰最恰当。It doesn’t matter 和 Never mind 用于回应道歉；Don’t mention it 用于回应感谢。", "tags": ["情景对话", "安慰"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20023, "kpId": 2301, "type": 1, "difficulty": 1, "stem": "— Would you like to go to the cinema with me? — ______", "options": ["A. Yes, I would like", "B. Yes, I’d love to", "C. Yes, I do", "D. Yes, I will"], "answer": "B", "analysis": "Would you like to do sth.? 的肯定回答常用 Yes, I’d love to.，不能直接说 Yes, I would like（缺少 to）。", "tags": ["情景对话", "邀请"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20024, "kpId": 2301, "type": 1, "difficulty": 2, "stem": "— How do you like the film? — ______", "options": ["A. Yes, I like it", "B. It’s wonderful", "C. I like the film very much", "D. Very much"], "answer": "B", "analysis": "How do you like ...? 是询问对事物的评价，意为“你觉得……怎么样？”，应回答对电影的评价，如 It’s wonderful；C 只是重复题意，不如 B 直接得体。", "tags": ["情景对话", "评价"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20025, "kpId": 2301, "type": 1, "difficulty": 1, "stem": "— I’m sorry I’m late. — ______", "options": ["A. That’s all right", "B. You’re welcome", "C. Don’t mention it", "D. That’s right"], "answer": "A", "analysis": "对道歉的应答常用 That’s all right / It doesn’t matter / Never mind；You’re welcome 和 Don’t mention it 用于回应感谢；That’s right 意为“没错”。", "tags": ["情景对话", "道歉"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20026, "kpId": 2301, "type": 1, "difficulty": 1, "stem": "— Could you please pass me the salt? — ______", "options": ["A. Yes, please", "B. Here you are", "C. No, I couldn’t", "D. Yes, I could"], "answer": "B", "analysis": "答应对方请求并递东西时，用 Here you are（给你）；Yes, please 用于回应对方的提议；对 Could you...? 的拒绝一般说 Sorry, I can’t，不能说 No, I couldn’t。", "tags": ["情景对话", "请求"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20027, "kpId": 2301, "type": 1, "difficulty": 1, "stem": "— Excuse me, where is the nearest post office? — ______", "options": ["A. It’s about ten minutes’ walk", "B. It’s two hundred yuan", "C. I’m fine, thank you", "D. It’s Tuesday"], "answer": "A", "analysis": "问路时应回答地点或距离，It’s about ten minutes’ walk（大约步行十分钟）符合语境。", "tags": ["情景对话", "问路"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20028, "kpId": 2301, "type": 1, "difficulty": 1, "stem": "— May I speak to Mr. Green? — ______", "options": ["A. I am Mr. Green", "B. This is Green speaking", "C. Who are you", "D. Hold on, I’m Mr. Green"], "answer": "B", "analysis": "电话用语中“我就是”应说 This is ... speaking，不能直接说 I am ...；Who are you? 不够礼貌，通常问 Who’s that? 或 May I ask who’s calling?", "tags": ["情景对话", "打电话"], "source": "2026 河北专升本《英语》考试说明题型"}
+      ]
+    },
+    {
+      "id": 204,
+      "name": "阅读理解",
+      "description": "两篇短文阅读，考查细节理解、推理判断、主旨大意与词义猜测。",
+      "knowledgePoints": [
+        {"id": 2401, "name": "细节理解与推理判断", "description": "定位细节信息、判断正误、根据文章内容进行简单推理。"},
+        {"id": 2402, "name": "主旨大意与词义猜测", "description": "归纳段落与全文主旨，根据上下文猜测词义和指代。"}
+      ],
+      "questions": [
+        {"id": 20029, "kpId": 2401, "type": 1, "difficulty": 1, "stem": "阅读短文，回答问题：\nLi Ming is a college student in Hebei. Two years ago, he was weak in English and often felt nervous when he had to speak in class. His English teacher advised him to read short stories in English every day and to keep a diary in English. At first, it took him almost an hour to finish one page because he had to look up many new words. But he did not give up. Six months later, he could read a short story in twenty minutes, and his vocabulary had grown from about 1,500 words to more than 3,000. Last month, Li Ming took part in an English speech contest and won second prize. “Reading every day is like making friends with the language,” he said.\nWhy did Li Ming feel nervous in class two years ago?", "options": ["A. Because he was weak in English", "B. Because he had no friends", "C. Because he was late for class", "D. Because his teacher was strict"], "answer": "A", "analysis": "由第一段“he was weak in English and often felt nervous when he had to speak in class”可知，他紧张是因为英语基础薄弱。", "tags": ["阅读理解", "细节理解"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20030, "kpId": 2401, "type": 1, "difficulty": 1, "stem": "（接 Li Ming 的英语学习短文）His English teacher advised him to ______.", "options": ["A. read short stories and keep a diary in English", "B. watch English films only", "C. speak Chinese in class", "D. give up learning English"], "answer": "A", "analysis": "原文“His English teacher advised him to read short stories in English every day and to keep a diary in English”直接给出答案。", "tags": ["阅读理解", "细节理解"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20031, "kpId": 2401, "type": 1, "difficulty": 1, "stem": "（接 Li Ming 的英语学习短文）How long did it take him to finish one page at first?", "options": ["A. About twenty minutes", "B. About an hour", "C. Half a day", "D. Ten minutes"], "answer": "B", "analysis": "原文“At first, it took him almost an hour to finish one page”可知一开始读完一页要将近一小时。", "tags": ["阅读理解", "细节理解"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20032, "kpId": 2401, "type": 1, "difficulty": 2, "stem": "（接 Li Ming 的英语学习短文）Which of the following is TRUE according to the passage?", "options": ["A. Li Ming won first prize in the speech contest", "B. Li Ming gave up learning English at last", "C. Li Ming’s vocabulary became larger after reading every day", "D. Li Ming spent six months finishing one story"], "answer": "C", "analysis": "原文提到他的词汇量从约 1500 增长到 3000 以上，C 正确；他获得二等奖而非一等奖，A 错；他没有放弃，B 错；六个月后他二十分钟能读一个短篇故事，D 错。", "tags": ["阅读理解", "推理判断"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20033, "kpId": 2401, "type": 1, "difficulty": 2, "stem": "（接 Li Ming 的英语学习短文）What can we learn from Li Ming’s story?", "options": ["A. Reading is a useful way to improve English", "B. Only teachers can help you learn English", "C. Learning English needs no time", "D. Speaking is easier than reading"], "answer": "A", "analysis": "文章通过李明坚持每天英语阅读使词汇量和阅读速度大幅提升的经历，说明阅读是提高英语的有效途径。", "tags": ["阅读理解", "主旨推理"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20034, "kpId": 2402, "type": 1, "difficulty": 2, "stem": "阅读短文，回答问题：\nMany people make a plan to get up early, but few of them can keep it for more than a week. Why? Experts say that it is not because they are lazy. It is because they try to change too many things at the same time. A good way to form a new habit is to start with something small. For example, if you want to get up at 6:30, you may begin by getting up ten minutes earlier than usual for a week. Then get up another ten minutes earlier the next week. In this way, your body will get used to the change slowly. Remember: a long journey always begins with a single step.\nWhat is the main idea of the passage?", "options": ["A. How to form a new habit in a small-step way", "B. Why people are lazy in the morning", "C. How to get up early every day", "D. Why plans are useless"], "answer": "A", "analysis": "全文先说明计划难以坚持的原因，再提出“从小事开始、逐步改变”的养成习惯方法，并举例说明，主旨是“以小步渐进的方式养成新习惯”。", "tags": ["阅读理解", "主旨大意"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20035, "kpId": 2402, "type": 1, "difficulty": 1, "stem": "（接“养成新习惯”短文）Why do few people keep their plans according to experts?", "options": ["A. Because they are lazy", "B. Because they try to change too many things at the same time", "C. Because they have no time", "D. Because their friends don’t help them"], "answer": "B", "analysis": "原文“It is because they try to change too many things at the same time”直接给出专家的解释。", "tags": ["阅读理解", "细节理解"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20036, "kpId": 2402, "type": 1, "difficulty": 2, "stem": "（接“养成新习惯”短文）What does the underlined word “it” in “keep it” refer to?", "options": ["A. The plan to get up early", "B. The habit of going to bed late", "C. The lazy person", "D. The expert’s advice"], "answer": "A", "analysis": "前句“Many people make a plan to get up early, but few of them can keep it for more than a week”中，it 指代前面提到的“早起的计划”。", "tags": ["阅读理解", "代词指代"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20037, "kpId": 2402, "type": 1, "difficulty": 2, "stem": "（接“养成新习惯”短文）What does the writer suggest if you want to get up at 6:30?", "options": ["A. Get up at 6:30 at once", "B. Get up ten minutes earlier each week step by step", "C. Get up at 8:00 first", "D. Ask others to wake you up every day"], "answer": "B", "analysis": "文中建议：先比平时早起十分钟坚持一周，下一周再提前十分钟，循序渐进，B 符合文意。", "tags": ["阅读理解", "细节理解"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20038, "kpId": 2402, "type": 1, "difficulty": 2, "stem": "（接“养成新习惯”短文）The last sentence “a long journey always begins with a single step” tells us that ______.", "options": ["A. we should begin with small things", "B. journeys are too long for us", "C. big goals can never be reached", "D. we should take a long trip"], "answer": "A", "analysis": "该句意为“千里之行，始于足下”，与上文“从小事开始、逐步改变”呼应，说明养成习惯要从细小之处做起。", "tags": ["阅读理解", "句意理解"], "source": "2026 河北专升本《英语》考试说明题型"}
+      ]
+    },
+    {
+      "id": 205,
+      "name": "完形填空",
+      "description": "在语境中选择最佳词汇或短语，考查词汇运用与上下文逻辑。",
+      "knowledgePoints": [
+        {"id": 2501, "name": "语境逻辑与词汇运用", "description": "根据句意与上下文逻辑关系，选择恰当的动词、副词、连词与固定搭配。"}
+      ],
+      "questions": [
+        {"id": 20039, "kpId": 2501, "type": 1, "difficulty": 1, "stem": "He was so tired that he fell ______ soon after he lay down.", "options": ["A. asleep", "B. awake", "C. sleep", "D. sleeping"], "answer": "A", "analysis": "fall asleep 是固定搭配，意为“入睡”；awake 是“醒着的”，sleep 为动词或名词，不能直接跟在 fell 后表示入睡。", "tags": ["完形填空", "固定搭配"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20040, "kpId": 2501, "type": 1, "difficulty": 2, "stem": "The teacher asked us to ______ the important points while reading.", "options": ["A. take down", "B. take off", "C. take up", "D. take away"], "answer": "A", "analysis": "take down 意为“记下、写下”，符合“边读边记下重点”的语境；take off 起飞/脱下，take up 占据/开始从事，take away 拿走。", "tags": ["完形填空", "动词短语"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20041, "kpId": 2501, "type": 1, "difficulty": 2, "stem": "I was wondering ______ you could give me a hand with my homework.", "options": ["A. that", "B. if", "C. what", "D. which"], "answer": "B", "analysis": "wonder 后接宾语从句表示“想知道是否……”，用 if/whether 引导；that 不表疑问，what/which 需在从句中作成分，此处从句成分完整。", "tags": ["完形填空", "宾语从句"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20042, "kpId": 2501, "type": 1, "difficulty": 2, "stem": "It was raining hard; ______, we decided to stay at home.", "options": ["A. therefore", "B. however", "C. besides", "D. otherwise"], "answer": "A", "analysis": "“雨下得很大”与“决定待在家里”是因果关系，用 therefore（因此）；however 表转折，besides 表递进，otherwise 表“否则”。", "tags": ["完形填空", "逻辑关系"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20043, "kpId": 2501, "type": 1, "difficulty": 2, "stem": "The meeting was put off ______ the bad weather.", "options": ["A. as a result", "B. because of", "C. thanks to", "D. in spite of"], "answer": "B", "analysis": "the bad weather 是名词短语，表示原因用 because of；as a result 后接结果且不加宾语，thanks to 多表示好的原因，in spite of 表让步。", "tags": ["完形填空", "介词短语"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20044, "kpId": 2501, "type": 1, "difficulty": 2, "stem": "We have ______ time left, so let’s hurry.", "options": ["A. little", "B. a little", "C. few", "D. a few"], "answer": "A", "analysis": "time 是不可数名词，用 little/a little 修饰；由“so let’s hurry”可知是“几乎没有时间了”，表否定含义用 little。", "tags": ["完形填空", "不定代词"], "source": "2026 河北专升本《英语》考试说明题型"}
+      ]
+    },
+    {
+      "id": 206,
+      "name": "写作表达",
+      "description": "应用文与短文写作中的常用句式、语法正确性与表达规范。",
+      "knowledgePoints": [
+        {"id": 2601, "name": "写作常用句式与语法规范", "description": "书信开头结尾、感谢与建议表达、常见病句辨析。"}
+      ],
+      "questions": [
+        {"id": 20045, "kpId": 2601, "type": 1, "difficulty": 2, "stem": "下列句子表达正确的是（ ）。", "options": ["A. I am looking forward to hear from you.", "B. I am looking forward to hearing from you.", "C. I am looking forward to heard from you.", "D. I am looking forward to hears from you."], "answer": "B", "analysis": "look forward to 中 to 是介词，后接名词或动名词，故用 hearing。", "tags": ["写作", "动名词"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20046, "kpId": 2601, "type": 1, "difficulty": 2, "stem": "Which of the following sentences is correct?", "options": ["A. The reason why he was late is because he missed the bus.", "B. He was late because he missed the bus.", "C. He was late because of he missed the bus.", "D. Because he missed the bus, so he was late."], "answer": "B", "analysis": "A 中 The reason ... is because 句式杂糅，应为 The reason ... is that ...；C 中 because of 后只能接名词或名词短语；D 中 because 与 so 不能同时使用。", "tags": ["写作", "病句辨析"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20047, "kpId": 2601, "type": 1, "difficulty": 1, "stem": "在英语应用文写作中，开头用来说明写信目的的常用表达是（ ）。", "options": ["A. I am writing to tell you that...", "B. Long time no see...", "C. By the way...", "D. In a word..."], "answer": "A", "analysis": "I am writing to tell you that... 是书信开头点明写信目的的规范表达；By the way 用于补充，In a word 用于总结。", "tags": ["写作", "应用文"], "source": "2026 河北专升本《英语》考试说明题型"},
+        {"id": 20048, "kpId": 2601, "type": 1, "difficulty": 2, "stem": "下列句子中，表达“我们应该重视保护环境”最恰当的是（ ）。", "options": ["A. We should pay attention to protect the environment.", "B. We should pay attention to protecting the environment.", "C. We should pay attention protect the environment.", "D. We should pay attention for protecting the environment."], "answer": "B", "analysis": "pay attention to 中 to 为介词，后接动名词 protecting；C 缺少介词 to，D 介词搭配错误。", "tags": ["写作", "固定搭配"], "source": "2026 河北专升本《英语》考试说明题型"}
+      ]
+    }
+  ]
+}

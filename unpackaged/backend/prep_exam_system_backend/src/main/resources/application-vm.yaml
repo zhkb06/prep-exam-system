@@ -1,0 +1,52 @@
+# Windows 本地联调 profile：连接虚拟机中的 Oracle 11g XE
+# 用法：IDEA 运行配置 Active profiles 填 vm（或 VM options: -Dspring.profiles.active=vm）
+# 前置：在 Windows DataGrip 中先连 192.168.129.100:1521 (SID=XE) 执行 db/schema-oracle.sql
+
+spring:
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    # SID 写法，与课程资料一致；若你的监听使用服务名，可改为 jdbc:oracle:thin:@//192.168.129.100:1521/XE
+    url: ${ORACLE_URL:jdbc:oracle:thin:@192.168.129.100:1521:XE}
+    username: ${ORACLE_USER:prep_exam}
+    password: ${ORACLE_PASSWORD:123456}
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 604800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+  is-print: false
+
+# Windows 本机没有 Redis 时，用内存缓存；后续若要用虚拟机 Redis，
+# 需先把 redis-stack 的 6379 对 192.168.129.x 网段开放，再把下面 type 改为 redis 并配置 REDIS_HOST/REDIS_PASSWORD
+app:
+  db-type: oracle
+  # VM 部署：会话存 Redis，为双实例共享登录态（若单实例且无 Redis 可改 memory）
+  session:
+    store: ${APP_SESSION_STORE:redis}
+  cache:
+    type: local
+    key-prefix: "prep:"
+  seed:
+    enabled: true
+
+management:
+  health:
+    redis:
+      enabled: false

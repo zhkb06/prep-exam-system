@@ -1,0 +1,59 @@
+---
+# 应用层：分发后端 jar、按需生成环境变量文件、同步前端 dist
+
+- name: 分发后端 jar 到运行目录
+  ansible.builtin.copy:
+    src: "{{ release_root }}/backend/{{ jar_name }}"
+    dest: "{{ app_dir }}/{{ jar_name }}"
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: "0644"
+  notify: restart prep-exam backend services
+
+- name: 新环境凭据检查（仅当 backend.env 不存在时）
+  ansible.builtin.assert:
+    that:
+      - oracle_password | default('CHANGE_ME') != 'CHANGE_ME'
+      - redis_password | default('CHANGE_ME') != 'CHANGE_ME'
+    fail_msg: >-
+      当前是新环境（/etc/prep-exam/backend.env 不存在）：
+      请先在 group_vars/all.yml 填写 oracle_password / redis_password / oracle_system_password 后再执行。
+  when: not (env1_exists | bool)
+
+- name: 生成实例 1 环境变量文件（仅当不存在时，权限 600 root:root）
+  ansible.builtin.template:
+    src: "{{ playbook_dir }}/templates/backend.env.j2"
+    dest: "{{ env_dir }}/backend.env"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  when: not (env1_exists | bool)
+  notify: restart prep-exam backend services
+
+- name: 生成实例 2 环境变量文件（仅当不存在时，端口 8089）
+  ansible.builtin.template:
+    src: "{{ playbook_dir }}/templates/backend-2.env.j2"
+    dest: "{{ env_dir }}/backend-2.env"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  when: not (env2_exists | bool)
+  notify: restart prep-exam backend services
+
+- name: 同步前端构建产物到站点目录（--delete 清理旧哈希文件，含 materials/）
+  ansible.builtin.command: >-
+    rsync -a --delete --itemize-changes --quiet
+    "{{ release_root }}/frontend/dist/"
+    "{{ web_dir }}/"
+  register: dist_sync
+  changed_when: dist_sync.stdout | trim | length > 0
+
+- name: 修正前端站点目录属主为 www-data
+  ansible.builtin.file:
+    path: "{{ web_dir }}"
+    owner: www-data
+    group: www-data
+    recurse: true
+    state: directory

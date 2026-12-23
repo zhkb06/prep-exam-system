@@ -1,0 +1,27 @@
+[Unit]
+Description=Prep Exam System Backend (Spring Boot 4 / Oracle 11g / Redis)
+After=network-online.target redis.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=prepexam
+Group=prepexam
+WorkingDirectory=/opt/prep-exam
+EnvironmentFile=/etc/prep-exam/backend.env
+ExecStart=/usr/bin/env java -Xms256m -Xmx512m -Duser.timezone=Asia/Shanghai -jar /opt/prep-exam/prep_exam_system_backend-1.0.0.jar
+Restart=always
+RestartSec=5
+SuccessExitStatus=143
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=prep-exam-backend
+
+# 基础安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/prep-exam
+
+[Install]
+WantedBy=multi-user.target

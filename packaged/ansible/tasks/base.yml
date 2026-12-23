@@ -1,0 +1,75 @@
+---
+# 基础环境：软件包、Docker、运行账号、部署目录与权限
+
+- name: 安装基础软件包（curl / rsync / nginx / cron）
+  ansible.builtin.apt:
+    name:
+      - curl
+      - rsync
+      - nginx
+      - cron
+      - python3-urllib3
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: 检查 Docker 是否已安装（/usr/bin/docker）
+  ansible.builtin.stat:
+    path: /usr/bin/docker
+  register: docker_bin
+  changed_when: false
+
+- name: 未安装 Docker 时安装 Ubuntu 发行版 docker.io 与 compose 插件
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+    state: present
+  when: not docker_bin.stat.exists
+
+- name: 确保 Docker 服务开机自启并运行
+  ansible.builtin.systemd:
+    name: docker
+    state: started
+    enabled: true
+
+- name: 确保运行账号组 prepexam 存在
+  ansible.builtin.group:
+    name: "{{ app_group }}"
+    system: true
+
+- name: 确保运行账号 prepexam 存在（不可登录的系统账号）
+  ansible.builtin.user:
+    name: "{{ app_user }}"
+    group: "{{ app_group }}"
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: 创建后端运行目录（日志 / 备份 / 巡检）
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: "0750"
+  loop:
+    - "{{ app_dir }}"
+    - "{{ app_dir }}/logs"
+    - "{{ app_dir }}/backup"
+    - "{{ app_dir }}/backup/dumps"
+    - "{{ app_dir }}/backup/logs"
+    - "{{ app_dir }}/monitor"
+
+- name: 创建前端站点目录（www-data）与配置目录（root 750）
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "{{ web_dir }}", owner: www-data, group: www-data, mode: "0755" }
+    - { path: "{{ env_dir }}", owner: root, group: root, mode: "0750" }
+  loop_control:
+    label: "{{ item.path }}"

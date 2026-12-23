@@ -1,0 +1,50 @@
+---
+# 预检：确认发布包里的关键文件齐全，并探测服务器上是否已有 env（已有则不覆盖）
+
+- name: 校验发布包关键文件是否存在
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - "{{ release_root }}/backend/{{ jar_name }}"
+    - "{{ release_root }}/frontend/dist/index.html"
+    - "{{ release_root }}/frontend/dist/materials/index.json"
+    - "{{ release_root }}/deploy/systemd/prep-exam-backend.service"
+    - "{{ release_root }}/deploy/systemd/prep-exam-backend-2.service"
+    - "{{ release_root }}/deploy/nginx/prep-exam.cluster.conf"
+    - "{{ release_root }}/deploy/backup/oracle-backup.sh"
+    - "{{ release_root }}/deploy/monitor/health-check.sh"
+  register: release_files
+
+- name: 发布包不完整则终止并提示
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+    fail_msg: >-
+      发布包缺少文件：{{ item.item }}。
+      请确认 release_root={{ release_root }} 下是完整的 packaged 目录
+      （VM 上应为 /opt/prep-exam-system/packaged，可从 Windows 重新 scp 上传）。
+  loop: "{{ release_files.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: 探测现有环境变量文件是否已存在
+  ansible.builtin.stat:
+    path: "{{ env_dir }}/{{ item }}"
+  loop:
+    - backend.env
+    - backend-2.env
+    - backup.env
+  register: env_stats
+
+- name: 记录现有 env 状态（已存在则保留，不覆盖）
+  ansible.builtin.set_fact:
+    env1_exists: "{{ env_stats.results[0].stat.exists }}"
+    env2_exists: "{{ env_stats.results[1].stat.exists }}"
+    backup_env_exists: "{{ env_stats.results[2].stat.exists }}"
+
+- name: 输出预检摘要
+  ansible.builtin.debug:
+    msg:
+      - "发布包目录：{{ release_root }}"
+      - "已有环境变量文件：backend.env={{ env1_exists }}，backend-2.env={{ env2_exists }}，backup.env={{ backup_env_exists }}"
+      - "已有 env 将在后续步骤中被保留，不会被覆盖"

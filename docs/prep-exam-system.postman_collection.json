@@ -1,0 +1,1092 @@
+{
+  "info": {
+    "name": "专升本智能备考系统 API（学生/教师/管理员三端）",
+    "description": "导入 ApiPost/Postman 后先调用对应角色登录，集合变量 token 自动写入；三端接口按角色隔离，越权返回403。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 认证与个人中心",
+      "item": [
+        {
+          "name": "学生登录（学生端）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "登录后将 token 写入集合变量，进入学生端",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.code === 200 && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "教师登录（教师端）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "切换到教师角色后再调用教师端接口",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"teacher\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.code === 200 && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "管理员登录（管理员端）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "切换到管理员角色后再调用管理员端接口",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.code === 200 && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "注册学生",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "description": "注册成功后自动登录学生端",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"apitest01\",\n  \"password\": \"apitest123\",\n  \"nickname\": \"接口测试学生\",\n  \"examDate\": \"2027-04-15\",\n  \"targetMajor\": \"计算机科学与技术\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.code === 200 && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "退出登录",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/logout",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "当前用户信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "修改资料",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/profile",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"备考同学\",\n  \"targetMajor\": \"计算机科学与技术\",\n  \"examDate\": \"2027-05-20\",\n  \"dailyGoal\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改密码",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/password",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"123456\",\n  \"newPassword\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 元数据",
+      "item": [
+        {
+          "name": "科目 / 章节 / 知识点树",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/meta/subjects",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "专业对照表（门类→两门专业课）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/meta/majors",
+            "description": "2026 河北专升本 42 条专业对照，无需登录"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 学生端",
+      "item": [
+        {
+          "name": "智能组题",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/practice/questions?mode=smart&count=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "章节练习题目",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/practice/questions?mode=chapter&subjectId=1&chapterId=101&count=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "错题重练题目",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/practice/questions?mode=review&count=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "提交答案",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/practice/submit",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": \"10001\",\n  \"userAnswer\": \"B\",\n  \"durationSec\": 18,\n  \"mode\": \"smart\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "开始模拟考试",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/exams/start",
+            "description": "保存 examId",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subjectId\": \"1\",\n  \"count\": 5,\n  \"durationMin\": 15,\n  \"title\": \"接口测试模拟卷\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.code === 200 && json.data && json.data.examId) {",
+                  "  pm.collectionVariables.set('examId', json.data.examId);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "交卷判分",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/exams/{{examId}}/submit",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"questionId\": \"10001\",\n      \"userAnswer\": \"B\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "历史考试成绩",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/exams/history?page=1&size=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "考试详情解析",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/exams/{{examId}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "错题列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/wrong-questions?page=1&size=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "标记错题已掌握",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/wrong-questions/10008/mastered",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "移出错题本",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/wrong-questions/10008",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "收藏列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/favorites?page=1&size=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "收藏题目",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/favorites/10001",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "取消收藏",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/favorites/10001",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "学习概览",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/smart/overview",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "完整学情报告",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/smart/report",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "智能推荐",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/smart/recommendation?count=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "今日学习计划",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/smart/plan/today",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "本周积分排行榜",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/smart/leaderboard",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "套卷列表（全专业模拟卷）",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/exams/papers",
+            "description": "69 套；可加 ?subjectId=1 按科目筛选"
+          },
+          "response": []
+        },
+        {
+          "name": "开始套卷模考",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/exams/papers/{{paperId}}/start",
+            "description": "把返回的 examId 填到变量，交卷复用 03 组的交卷接口"
+          },
+          "response": []
+        },
+        {
+          "name": "新建学习计划",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/smart/plan",
+            "description": "Body: {\"title\":\"背诵英语高频词30个\",\"description\":\"早读完成\",\"targetCount\":30}"
+          },
+          "response": []
+        },
+        {
+          "name": "自定义计划打卡",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/smart/plan/{{customPlanId}}/complete",
+            "description": "把新建计划返回的 id 填到变量"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 教师端",
+      "item": [
+        {
+          "name": "教学工作台概览",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/overview",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "题库分页查询",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/questions?page=1&size=8&status=1",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "新增题目",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/teacher/questions",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subjectId\": \"1\",\n  \"chapterId\": \"101\",\n  \"kpId\": \"1101\",\n  \"questionType\": 1,\n  \"difficulty\": 2,\n  \"stem\": \"示例：She ______ to school by bike every day.\",\n  \"options\": [\n    {\n      \"key\": \"A\",\n      \"text\": \"go\"\n    },\n    {\n      \"key\": \"B\",\n      \"text\": \"goes\"\n    },\n    {\n      \"key\": \"C\",\n      \"text\": \"going\"\n    },\n    {\n      \"key\": \"D\",\n      \"text\": \"went\"\n    }\n  ],\n  \"answer\": \"B\",\n  \"analysis\": \"第三人称单数。\",\n  \"tags\": [\n    \"一般现在时\"\n  ],\n  \"source\": \"ApiPost 示例\",\n  \"status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "编辑题目",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/teacher/questions/{{adminQuestionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subjectId\": \"1\",\n  \"chapterId\": \"101\",\n  \"kpId\": \"1101\",\n  \"questionType\": 1,\n  \"difficulty\": 2,\n  \"stem\": \"接口测试示例（已编辑）\",\n  \"options\": [\n    {\n      \"key\": \"A\",\n      \"text\": \"go\"\n    },\n    {\n      \"key\": \"B\",\n      \"text\": \"goes\"\n    },\n    {\n      \"key\": \"C\",\n      \"text\": \"going\"\n    },\n    {\n      \"key\": \"D\",\n      \"text\": \"went\"\n    }\n  ],\n  \"answer\": \"B\",\n  \"analysis\": \"第三人称单数。\",\n  \"tags\": [\n    \"一般现在时\"\n  ],\n  \"source\": \"ApiPost 示例\",\n  \"status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "下架题目",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/questions/{{adminQuestionId}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "批量导入题目",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/teacher/questions/import",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"subjectId\": \"1\",\n    \"chapterId\": \"101\",\n    \"kpId\": \"1101\",\n    \"questionType\": 1,\n    \"difficulty\": 2,\n    \"stem\": \"示例：She ______ to school by bike every day.\",\n    \"options\": [\n      {\n        \"key\": \"A\",\n        \"text\": \"go\"\n      },\n      {\n        \"key\": \"B\",\n        \"text\": \"goes\"\n      },\n      {\n        \"key\": \"C\",\n        \"text\": \"going\"\n      },\n      {\n        \"key\": \"D\",\n        \"text\": \"went\"\n      }\n    ],\n    \"answer\": \"B\",\n    \"analysis\": \"第三人称单数。\",\n    \"tags\": [\n      \"一般现在时\"\n    ],\n    \"source\": \"ApiPost 示例\",\n    \"status\": 1\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "学生学情列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/students?page=1&size=8",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "查看学生学情报告",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/students/{{studentId}}/report",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "全平台模考记录",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/exams?page=1&size=8",
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 管理员端",
+      "item": [
+        {
+          "name": "系统概览",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/overview",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "用户列表（按角色筛选）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/users?page=1&size=8&role=teacher",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "新建账号并分配角色",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"teacher01\",\n  \"password\": \"123456\",\n  \"nickname\": \"王老师\",\n  \"role\": \"teacher\",\n  \"targetMajor\": \"公共课教研室\",\n  \"dailyGoal\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改用户角色",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{targetUserId}}/role",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"student\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "禁用用户",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{targetUserId}}/status",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "启用用户",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{targetUserId}}/status",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "重置用户密码",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{targetUserId}}/password",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newPassword\": \"Reset2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "删除账号",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/{{targetUserId}}",
+            "description": "禁止删自己与最后一个管理员；事务内清理该用户全部学习记录"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 通知公告",
+      "item": [
+        {
+          "name": "我的公告列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/notices?page=1&size=10",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "最近公告",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/notices/latest?limit=5",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "未读数量",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/notices/unread-count",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "标记已读",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/notices/{{noticeId}}/read",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "全部已读",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/notices/read-all",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "教师公告管理列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/teacher/notices",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "教师发布公告",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/teacher/notices",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"模拟考试安排\",\n  \"content\": \"本周五下午进行大学英语模拟考试，请提前复习错题本。\",\n  \"type\": \"exam\",\n  \"targetRole\": \"student\",\n  \"topFlag\": 1,\n  \"status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "管理员公告管理列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/notices",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "管理员发布公告",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/notices",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"系统维护通知\",\n  \"content\": \"本周五下午进行大学英语模拟考试，请提前复习错题本。\",\n  \"type\": \"exam\",\n  \"targetRole\": \"all\",\n  \"topFlag\": 1,\n  \"status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 操作日志",
+      "item": [
+        {
+          "name": "操作日志分页",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/operation-logs?page=1&size=10",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "按模块筛选日志",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/operation-logs?page=1&size=10&module=admin",
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://192.168.129.101",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "examId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminQuestionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "targetUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "noticeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "paperId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customPlanId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

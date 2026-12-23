@@ -1,0 +1,108 @@
+# ============================================================================
+# 课程资料同款 · 单机全栈 Docker Compose（Oracle 11g XE + Redis Stack + 后端 + 前端）
+# 使用：见 deploy/course/README.md
+# 说明：
+#   - oracle11g 使用课程资料「01.用户管理 / 2.1.Docker拉取Oracle11g XE」的 gvenzl/oracle-xe:11
+#     镜像（SID: XE，管理员 system，密码由 ORACLE_PASSWORD 环境变量指定，日志就绪标志
+#     DATABASE IS READY TO USE!）。资料 2.2 的 wnameless/oracle-xe-11g-r2 为旧版固定密码镜像，
+#     本项目统一推荐 gvenzl 版本；若坚持用 wnameless，需把管理员密码改回 system/oracle。
+#   - redis-stack 使用课程资料中的 redis/redis-stack（6379 服务端口，8001 可视化面板）
+#   - 首次使用请先只启动 oracle11g 与 redis-stack，在 DataGrip 建用户并执行建表脚本，
+#     再启动 backend 与 frontend，否则后端会因表不存在反复重启
+# ============================================================================
+name: prep-exam-course
+
+services:
+  oracle11g:
+    image: gvenzl/oracle-xe:11
+    container_name: oracle11g
+    restart: unless-stopped
+    shm_size: 1g
+    mem_limit: 2g
+    ports:
+      - "${ORACLE_BIND_IP:-0.0.0.0}:${ORACLE_PORT:-1521}:1521"
+    environment:
+      TZ: Asia/Shanghai
+      ORACLE_PASSWORD: ${ORACLE_SYSTEM_PASSWORD:-123456}
+      ORACLE_CHARACTERSET: AL32UTF8
+    volumes:
+      - oracle-data:/u01/app/oracle/oradata
+    networks:
+      - prep-course-net
+
+  redis-stack:
+    image: redis/redis-stack:latest
+    container_name: redis-stack
+    restart: unless-stopped
+    ports:
+      # 默认仅本机可访问；如需从宿主机以外连接 RedisInsight/redis-cli，把 REDIS_BIND_IP 改为 0.0.0.0
+      - "${REDIS_BIND_IP:-127.0.0.1}:6379:6379"
+      - "${REDIS_BIND_IP:-127.0.0.1}:8001:8001"
+    environment:
+      TZ: Asia/Shanghai
+      # 课程资料同款思路：密码 + 内存上限 512mb + LRU 淘汰策略
+      REDIS_ARGS: "--requirepass ${REDIS_PASSWORD:-123456} --maxmemory 512mb --maxmemory-policy allkeys-lru"
+    volumes:
+      - redis-data:/data
+    networks:
+      - prep-course-net
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    image: prep-exam-backend:latest
+    container_name: prep-backend
+    restart: unless-stopped
+    depends_on:
+      - oracle11g
+      - redis-stack
+    environment:
+      TZ: Asia/Shanghai
+      SERVER_PORT: 8088
+      SERVER_ADDRESS: 0.0.0.0
+      # 容器网络内按 SID=XE 连接 Oracle 11g XE（与课程资料 @IP:1521:XE 写法一致）
+      ORACLE_URL: jdbc:oracle:thin:@oracle11g:1521:XE
+      ORACLE_USER: ${ORACLE_USER:-prep_exam}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-123456}
+      REDIS_HOST: redis-stack
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-123456}
+      REDIS_DATABASE: 0
+      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx512m -Duser.timezone=Asia/Shanghai"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8088'"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s
+    networks:
+      - prep-course-net
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend.Dockerfile
+    image: prep-exam-frontend:latest
+    container_name: prep-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-80}:80"
+    environment:
+      TZ: Asia/Shanghai
+    networks:
+      - prep-course-net
+
+volumes:
+  oracle-data:
+    name: prep-oracle-data
+  redis-data:
+    name: prep-redis-data
+
+networks:
+  prep-course-net:
+    name: prep-course-net
+    driver: bridge

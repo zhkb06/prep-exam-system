@@ -46,7 +46,7 @@ packaged/
    - 把 `frontend/dist` 同步到 `/var/www/prep-exam`（属主 `www-data`）。
    - Nginx 配置用 `deploy/nginx/prep-exam.baremetal.conf`（单实例）或 `prep-exam.cluster.conf`（双实例负载均衡），`/api` 反代到后端。
 
-完整步骤见 `docs/最终部署流程.md` 与 `docs/阶段三-应用部署.md`。
+完整步骤见 `docs/02-部署与运维/最终部署流程.md` 与 `docs/02-部署与运维/阶段三-应用部署.md`。
 
 ## 验收
 

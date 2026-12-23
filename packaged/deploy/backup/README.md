@@ -12,4 +12,4 @@
    `0 2 * * * /opt/prep-exam/backup/oracle-backup.sh >> /opt/prep-exam/backup/logs/cron.log 2>&1`
 
 ## 恢复演练（impdp 到临时用户，不动生产）
-见 `docs/阶段四-双实例负载均衡部署.md` 的 4.5 章节。详细步骤与校验 SQL 在该文档。
+见 `docs/02-部署与运维/阶段四-双实例负载均衡部署.md` 的 4.5 章节。详细步骤与校验 SQL 在该文档。

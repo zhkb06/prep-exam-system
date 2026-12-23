@@ -35,7 +35,7 @@
 | 缓存 / 会话 | Redis Stack（Docker，仅回环监听） | 科目树缓存、学情报告缓存、排行榜 ZSet、Sa-Token 会话（前缀 `satoken:`） |
 | 前端 | Vue 3 + Vite + TypeScript + Pinia + Vue Router + ECharts 6 + three.js 0.187 + lucide | 三端路由与导航；生产产物由 Nginx 托管 |
 | 部署 | Ubuntu 22.04 + Nginx + systemd 双实例（8088/8089）+ Docker Compose（可选）+ Ansible | 裸机部署脚本、Ansible 幂等 playbook、一键部署脚本、后端/前端 Docker 运行时镜像 |
-| 接口调试 | ApiPost / Postman 集合 | `docs/prep-exam-system-ApiPost直接运行版.json` 等 |
+| 接口调试 | ApiPost / Postman 集合 | `docs/05-使用与接口/prep-exam-system-ApiPost直接运行版.json` 等 |
 
 ---
 
@@ -48,10 +48,14 @@ prep-exam-system/
 ├── db/
 │   ├── 01-prep-exam-system-oracle-init.sql      # 全新库：21 表 + 全量初始数据
 │   └── 02-prep-exam-system-oracle-upgrade.sql   # 旧库幂等升级
-├── docs/                         # 全部项目文档（见第六节“文档导航”）
-│   ├── 2027考纲与政策资料/        # 2027 招生通知、29 份 2026 考试说明 PDF 等
-│   ├── 阶段五提交材料/截图/       # 20 张验收与运维证据截图
-│   └── 阶段一~五实训任务-技术版.md / .docx
+├── docs/                         # 全部项目文档（分类归档，索引见 docs/README.md）
+│   ├── README.md                 # 文档总索引（分类 / 阅读顺序）
+│   ├── 01-总览/                  # 五阶段总览-最终版.md
+│   ├── 02-部署与运维/            # 最终部署流程、阶段三/四部署、双节点、运维交接、任务分解
+│   ├── 03-验收与提交/            # 阶段五-提交物文档(.md/.docx)、阶段五-验收与上线交割、阶段五提交材料/截图(20 张)
+│   ├── 04-实训任务/              # 阶段一~五实训任务-技术版.md + 同名 .docx
+│   ├── 05-使用与接口/            # 组员使用文档、接口文档、ApiPost/Postman 集合
+│   └── 06-参考资料/              # 2027考纲与政策资料(29 份 PDF)、UIUX方案、题库审计、KingbaseES评估
 ├── packaged/                     # 发布包（可直接上传服务器部署）
 │   ├── ansible/                  # Ansible 文件同步副本
 │   ├── backend/prep_exam_system_backend-1.0.0.jar
@@ -92,7 +96,7 @@ ansible-playbook -i inventory.ini site.yml --tags verify --ask-become-pass   # �
 ansible-playbook -i inventory.ini site.yml --ask-become-pass                 # 幂等部署
 ```
 
-playbook 内容：预检 → apt 基础包/账号/目录权限 → 检查并拉起 `oracle11g`/`redis-stack`（不重建）→ 分发 jar、生成 env（已有则保留）、`rsync --delete` 同步 dist → systemd 双实例 → Nginx 集群配置 → 备份/巡检脚本与 cron → 健康验收。详见 `ansible/README.md`。多主机（双节点）示例见 `ansible/inventory.ini` 注释与 `docs/双节点扩容方案.md`。
+playbook 内容：预检 → apt 基础包/账号/目录权限 → 检查并拉起 `oracle11g`/`redis-stack`（不重建）→ 分发 jar、生成 env（已有则保留）、`rsync --delete` 同步 dist → systemd 双实例 → Nginx 集群配置 → 备份/巡检脚本与 cron → 健康验收。详见 `ansible/README.md`。多主机（双节点）示例见 `ansible/inventory.ini` 注释与 `docs/02-部署与运维/双节点扩容方案.md`。
 
 ### 4.3 方式二：一键部署脚本（裸机 systemd 双实例）
 
@@ -133,8 +137,8 @@ npm run dev        # http://localhost:5173，已代理 /api 到 8088
 ```
 
 - `dev` profile：H2 内存库 + 本地缓存（本地快速看效果）
-- `vm` profile：连接虚拟机 Oracle/Redis（见 `docs/最终部署流程.md`）
-- 生产：不指定 profile，通过 `/etc/prep-exam/backend.env` 环境变量提供数据库与 Redis 配置（见 `docs/阶段三-应用部署.md`）
+- `vm` profile：连接虚拟机 Oracle/Redis（见 `docs/02-部署与运维/最终部署流程.md`）
+- 生产：不指定 profile，通过 `/etc/prep-exam/backend.env` 环境变量提供数据库与 Redis 配置（见 `docs/02-部署与运维/阶段三-应用部署.md`）
 
 ---
 
@@ -163,7 +167,7 @@ npm run dev        # http://localhost:5173，已代理 /api 到 8088
 | 双实例 / 高可用 | 阶段四 4.1~4.7 | 跨实例会话 200、停 8088 自动切 8089、整机重启自启、Redis 重启会话不丢、expdp/impdp 恢复计数一致、巡检告警可触发 |
 | 上线观察 | T+0 + T+10 分钟压缩观察 | 三服务 active、两实例 UP、首页/资料/大类 200（截图与说明见提交物 8.2） |
 
-> 评分要点对照（13 项）：✅ 9 项、➖ 不适用 1 项（KingbaseES，按技术选型使用 Oracle，不需要人大金仓）、⚠️ 3 项（两节点就绪、双节点负载、签字/试运行交接——双节点需第二台机器，方案已备）。详见 `docs/五阶段总览-最终版.md` 第七节。
+> 评分要点对照（13 项）：✅ 10 项、➖ 不适用 1 项（KingbaseES，按技术选型使用 Oracle，不需要人大金仓）、⚠️ 2 项（两节点就绪、双节点负载——双节点需第二台机器，方案已备）。详见 `docs/01-总览/五阶段总览-最终版.md` 第七节。
 
 ---
 
@@ -171,12 +175,13 @@ npm run dev        # http://localhost:5173，已代理 /api 到 8088
 
 | 分类 | 文档 |
 | --- | --- |
-| 项目总览与验收 | `docs/五阶段总览-最终版.md`、`docs/阶段五-提交物文档.md/.docx`（验收报告与上线交割单，含 20 张证据截图）、`docs/阶段五-验收与上线交割.md`（5.1~5.7） |
-| 使用与接口 | `docs/组员使用文档.md`、`docs/接口文档.md`、`docs/prep-exam-system-ApiPost直接运行版.json`、`docs/prep-exam-system.postman_collection.json` |
-| 部署与运维 | `docs/最终部署流程.md`、`docs/阶段三-应用部署.md`、`docs/阶段四-双实例负载均衡部署.md`（4.1~4.8）、`docs/运维命令速查与交接表.md`、`docs/双节点扩容方案.md`、`ansible/README.md`、`packaged/deploy/README.md`、`packaged/deploy/docker/README.md` |
-| 实训任务（技术版） | `docs/阶段一实训任务-技术版.md` … `docs/阶段五实训任务-技术版.md`，同名 `.docx` 见 `docs/阶段一实训任务.docx` … `docs/阶段五实训任务.docx` |
-| 质量与设计 | `docs/题库质量审计报告-2027.md`、`docs/UIUX与业务重构方案.md`、`docs/KingbaseES适配评估.md` |
-| 2027 备考资料 | `docs/2027考纲与政策资料/`（含 29 份 PDF）；系统内 `/materials` 页面可在线阅读与下载 |
+| 文档总索引 | `docs/README.md`（全部文档分类说明、阅读顺序与归档约定） |
+| 项目总览与验收 | `docs/01-总览/五阶段总览-最终版.md`、`docs/03-验收与提交/阶段五-提交物文档.md/.docx`（验收报告与上线交割单，含 20 张证据截图）、`docs/03-验收与提交/阶段五-验收与上线交割.md`（5.1~5.7） |
+| 使用与接口 | `docs/05-使用与接口/组员使用文档.md`、`docs/05-使用与接口/接口文档.md`、`docs/05-使用与接口/prep-exam-system-ApiPost直接运行版.json`、`docs/05-使用与接口/prep-exam-system.postman_collection.json` |
+| 部署与运维 | `docs/02-部署与运维/最终部署流程.md`、`docs/02-部署与运维/阶段三-应用部署.md`、`docs/02-部署与运维/阶段四-双实例负载均衡部署.md`（4.1~4.8）、`docs/02-部署与运维/运维命令速查与交接表.md`、`docs/02-部署与运维/双节点扩容方案.md`、`ansible/README.md`、`packaged/deploy/README.md`、`packaged/deploy/docker/README.md` |
+| 实训任务（技术版） | `docs/04-实训任务/阶段一实训任务-技术版.md` … `docs/04-实训任务/阶段五实训任务-技术版.md`，同名 `.docx` 见 `docs/04-实训任务/阶段一实训任务.docx` … `docs/04-实训任务/阶段五实训任务.docx` |
+| 质量与设计 | `docs/06-参考资料/题库质量审计报告-2027.md`、`docs/06-参考资料/UIUX与业务重构方案.md`、`docs/06-参考资料/KingbaseES适配评估.md` |
+| 2027 备考资料 | `docs/06-参考资料/2027考纲与政策资料/`（含 29 份 PDF）；系统内 `/materials` 页面可在线阅读与下载 |
 
 ---
 
@@ -184,9 +189,9 @@ npm run dev        # http://localhost:5173，已代理 /api 到 8088
 
 1. 正式对外使用前：修改三端演示口令并同步更新 env 与交接表；建议配置 HTTPS 证书。
 2. 登录失败限流/验证码未实现（内网实验环境可接受）；Oracle 11g XE 为单点，依赖 expdp 每日备份与恢复演练。
-3. 当前仅 1 台 Ubuntu 节点（单机双实例 8088+8089）；接入第二台节点后的完整步骤与 3 上游 Nginx 模板见 `docs/双节点扩容方案.md`。
-4. 2027 年考试说明、报考公告、专业对照表发布后：更新 `docs/2027考纲与政策资料/` 与 `frontend/public/materials/index.json`；如专业对照表调整，同步更新 `exam_major` 表并重启后端（大类缓存 10 分钟自动失效）。
-5. 数据库按技术选型使用 Oracle 11g XE，不需要人大金仓（KingbaseES）；若需迁移的评估清单见 `docs/KingbaseES适配评估.md`（备查）。
+3. 当前仅 1 台 Ubuntu 节点（单机双实例 8088+8089）；接入第二台节点后的完整步骤与 3 上游 Nginx 模板见 `docs/02-部署与运维/双节点扩容方案.md`。
+4. 2027 年考试说明、报考公告、专业对照表发布后：更新 `docs/06-参考资料/2027考纲与政策资料/` 与 `frontend/public/materials/index.json`；如专业对照表调整，同步更新 `exam_major` 表并重启后端（大类缓存 10 分钟自动失效）。
+5. 数据库按技术选型使用 Oracle 11g XE，不需要人大金仓（KingbaseES）；若需迁移的评估清单见 `docs/06-参考资料/KingbaseES适配评估.md`（备查）。
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 # 容器层：确保 Oracle 11g XE 与 Redis Stack 容器存在且处于运行状态
 # 说明：本 playbook 不重建数据容器（数据卷里的库表与数据是业务基础）；
-#       若容器不存在，请先按 docs/阶段二实训任务-技术版.md 创建，或使用 docker compose 方案。
+#       若容器不存在，请先按 docs/04-实训任务/阶段二实训任务-技术版.md 创建，或使用 docker compose 方案。
 
 - name: 检查 oracle11g 容器是否存在
   ansible.builtin.command: docker inspect oracle11g
@@ -26,7 +26,7 @@
 - name: Oracle 容器不存在时给出明确提示
   ansible.builtin.fail:
     msg: >-
-      未找到 Oracle 容器 oracle11g。请先按 docs/阶段二实训任务-技术版.md 创建并导入 db/01-prep-exam-system-oracle-init.sql，
+      未找到 Oracle 容器 oracle11g。请先按 docs/04-实训任务/阶段二实训任务-技术版.md 创建并导入 db/01-prep-exam-system-oracle-init.sql，
       或使用 deploy/course/docker-compose.course.yml 启动 Oracle 与 Redis 后再执行本 playbook。
   when: oracle_exists.rc != 0
 
@@ -53,7 +53,7 @@
 - name: Redis 容器不存在时给出明确提示
   ansible.builtin.fail:
     msg: >-
-      未找到 Redis 容器 redis-stack。请先按 docs/阶段二实训任务-技术版.md 创建
+      未找到 Redis 容器 redis-stack。请先按 docs/04-实训任务/阶段二实训任务-技术版.md 创建
       （redis/redis-stack:latest，仅监听 127.0.0.1:6379 与 127.0.0.1:8001），再执行本 playbook。
   when: redis_exists.rc != 0
 

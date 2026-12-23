@@ -70,4 +70,4 @@ ansible-playbook --tags verify
 ## 双节点扩容
 
 `inventory.ini` 末尾给出了 `node1 / node2` 的示例注释。真正双节点时：两台机器都加入 `prep_exam` 组，
-Nginx 与 Redis 的部署调整见 `docs/双节点扩容方案.md`（当前环境为单机双实例 8088 + 8089）。
+Nginx 与 Redis 的部署调整见 `docs/02-部署与运维/双节点扩容方案.md`（当前环境为单机双实例 8088 + 8089）。
